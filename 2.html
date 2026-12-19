@@ -102,29 +102,16 @@
             position: fixed !important;
             right: 14px !important;
             bottom: 14px !important;
-            width: 230px !important;
+            width: 200px !important;
             height: 130px !important;
-            opacity: 1 !important;
-            pointer-events: auto !important;
-            z-index: 49 !important;
-            border: 1px solid #e8c27a88;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 12px 34px #0009
+            opacity: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important
         }
 
         #ytplayer iframe {
             width: 100% !important;
             height: 100% !important
-        }
-
-        @media(max-width:520px) {
-            #ytplayer {
-                width: 172px !important;
-                height: 98px !important;
-                right: 10px !important;
-                bottom: 10px !important
-            }
         }
 
         /* ===== 2. SCENE 1 — THE MYSTERY ===== */
@@ -723,13 +710,13 @@
 
         .lan {
             position: absolute;
-            bottom: -90px;
+            bottom: -45px;
             width: 46px;
             height: 60px;
             border-radius: 12px 12px 20px 20px;
             background: linear-gradient(#ffd98a, #ff9a3c);
             box-shadow: 0 0 30px 10px #ff9a3c88;
-            animation: up 4.6s ease-out forwards
+            animation: up 3.2s ease-out forwards
         }
 
         @keyframes up {
@@ -966,10 +953,6 @@
                 min-height: 92svh
             }
 
-            #s5 {
-                padding-bottom: 128px
-            }
-
             .eyebrow {
                 letter-spacing: .32em
             }
@@ -1192,9 +1175,9 @@
         $('#ltTo').textContent = CONFIG.letterTo; $('#sig').textContent = CONFIG.letterSign + ', ✦';
         $('#txt').textContent = CONFIG.letter; $('#paper').classList.add('done');
         new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { $('#paper').classList.add('open'); o.disconnect() } }), { threshold: .45 }).observe($('#s4'));
-        let wi = 0; function spawnLantern(cycleWish) { const l = document.createElement('div'); l.className = 'lan'; l.style.left = (8 + Math.random() * 80) + '%'; l.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px'); $('#sky').appendChild(l); setTimeout(() => l.remove(), 5000); if (cycleWish) { const w = $('#wl'); w.style.opacity = 0; setTimeout(() => { w.textContent = CONFIG.wishes[wi++ % CONFIG.wishes.length]; w.style.opacity = 1 }, 350) } }
+        let wi = 0; function spawnLantern(cycleWish) { const l = document.createElement('div'); l.className = 'lan'; l.style.left = (8 + Math.random() * 80) + '%'; l.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px'); $('#sky').appendChild(l); setTimeout(() => l.remove(), 3500); if (cycleWish) { const w = $('#wl'); w.style.opacity = 0; setTimeout(() => { w.textContent = CONFIG.wishes[wi++ % CONFIG.wishes.length]; w.style.opacity = 1 }, 350) } }
         $('#rel').onclick = () => spawnLantern(true);
-        let lanStarted = false; new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !lanStarted) { lanStarted = true; spawnLantern(true); setInterval(() => spawnLantern(false), 1900); setInterval(() => spawnLantern(true), 5200); o.disconnect() } }), { threshold: .25 }).observe($('#sw'));
+        let lanStarted = false; new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !lanStarted) { lanStarted = true; spawnLantern(true); setTimeout(() => spawnLantern(false), 250); setTimeout(() => spawnLantern(false), 550); setInterval(() => spawnLantern(false), 850); setInterval(() => spawnLantern(true), 4200); o.disconnect() } }), { threshold: .15 }).observe($('#sw'));
         /* ===== I. SCENE 5 — candlelit cake ===== */
         const cs = $('#cs');[-70, -35, 0, 35, 70].forEach((x, i) => { cs.insertAdjacentHTML('beforeend', `<div class="candle" style="left:calc(50% + ${x}px - 4px)"><div class="fl" style="animation-delay:${i * .07}s"></div><div class="sm" style="--k:${i}"></div><div class="sm" style="--k:${i + 2}"></div></div>`) });
         split($('#fhb'), 'Happy Birthday, ' + CONFIG.name, 0); $('#fhb').querySelectorAll('.ch').forEach(c => { c.style.opacity = 1; c.style.transform = 'none'; c.style.filter = 'none' });
