@@ -103,7 +103,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}.t,.tap{opacity:1;filter:none}html{scroll-behavior:auto}}
 </style></head><body class="lock">
 <canvas id="dust"></canvas><div id="flash"></div>
-<div id="ytplayer" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none"></div>
+<div id="ytplayer" style="position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;z-index:-1"></div>
 <button id="music" aria-label="Toggle music" title="Music">♪</button>
 
 <section class="scene" id="s1"><div class="aur a"></div><div class="aur b"></div>
@@ -165,16 +165,10 @@ for(let i=0;i<70;i++)M.push({x:Math.random(),y:Math.random(),z:Math.random()*.9+
 const P=[];function boom(x,y){for(let i=0;i<70;i++){const a=i/70*6.28,s=1+Math.random()*3.5;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h:[42,345,190,280][i%4]})}}
 (function f(t){cx.clearRect(0,0,W,H);for(let i=P.length;i--;){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.l-=.012;cx.fillStyle=`hsla(${p.h},95%,65%,${p.l})`;cx.fillRect(p.x,p.y,2.5,2.5);if(p.l<=0)P.splice(i,1)}if(!RM)M.forEach(m=>{m.y-=.00025*m.z;m.x+=Math.sin(t/2500+m.p)*.00022;if(m.y<0)m.y=1;
 const a=.25+.45*Math.abs(Math.sin(t/1400+m.p));cx.fillStyle=`rgba(255,220,150,${a*m.z})`;cx.beginPath();cx.arc(m.x*W,m.y*H,m.z*2,0,7);cx.fill()});requestAnimationFrame(f)})(0);
-/* ===== D. MUSIC (YouTube 34s–50s loop with Web Audio fallback; starts after a tap) ===== */
-let ac,mg,on=false,tm,au,ytPlayer,ytReady=false,ytErr=false,wantPlay=false,ytLoop;
+/* ===== D. MUSIC (YouTube 34s–50s loop; starts after a tap) ===== */
+let on=false,au,ytPlayer,ytReady=false,ytErr=false,wantPlay=false,ytLoop;
 const YT_ID='t9s1N9B68sY',YT_START=34,YT_END=50;
-window.onYouTubeIframeAPIReady=()=>{ytPlayer=new YT.Player('ytplayer',{height:'1',width:'1',videoId:YT_ID,playerVars:{start:YT_START,end:YT_END,controls:0,playsinline:1,rel:0},events:{onReady:()=>{ytReady=true;if(wantPlay)startMusic()},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED&&on){ytPlayer.seekTo(YT_START,true);ytPlayer.playVideo()}},onError:()=>{ytErr=true;if(wantPlay)startFallback()}}})};
-const CH=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];
-function startFallback(){
- ac=ac||new (window.AudioContext||window.webkitAudioContext)();mg=mg||ac.createGain();mg.gain.value=.16;mg.connect(ac.destination);ac.resume();
- let n=0;const tone=(fq,d,v)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=fq;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d)};
- clearInterval(tm);tm=setInterval(()=>{const c=CH[(n>>3)%4];if(n%8==0)c.slice(0,3).forEach(q=>tone(q/2,3.6,.35));tone(c[[0,2,1,3,2,1,3,2][n%8]]*2,1.6,.5);n++},480);on=true}
+window.onYouTubeIframeAPIReady=()=>{const pv={start:YT_START,end:YT_END,controls:0,playsinline:1,rel:0};if(location.protocol.startsWith('http'))pv.origin=location.origin;ytPlayer=new YT.Player('ytplayer',{height:'200',width:'200',videoId:YT_ID,playerVars:pv,events:{onReady:()=>{ytReady=true;if(wantPlay)startMusic()},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED&&on){ytPlayer.seekTo(YT_START,true);ytPlayer.playVideo()}},onError:e=>{ytErr=true;on=false;$('#music').style.opacity=.5;console.warn('YouTube embed error:',e.data)}}})};
 function startMusic(){
  if(CONFIG.music){au=au||Object.assign(new Audio(CONFIG.music),{loop:true,volume:.5});au.play();on=true;return}
  wantPlay=true;
@@ -184,8 +178,8 @@ function startMusic(){
   ytPlayer.setVolume(80);ytPlayer.playVideo();on=true;
   clearInterval(ytLoop);ytLoop=setInterval(()=>{if(on&&ytPlayer.getCurrentTime&&ytPlayer.getCurrentTime()>=YT_END){ytPlayer.seekTo(YT_START,true);ytPlayer.playVideo()}},250);
   return}
- if(ytErr)startFallback();else on=true}
-function stopMusic(){wantPlay=false;if(au)au.pause();if(ytReady&&ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();clearInterval(ytLoop);clearInterval(tm);on=false}
+ on=!ytErr}
+function stopMusic(){wantPlay=false;if(au)au.pause();if(ytReady&&ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();clearInterval(ytLoop);on=false}
 $('#music').onclick=()=>{on?stopMusic():startMusic();$('#music').style.opacity=on?1:.5};
 $('#music').style.opacity=.5;
 /* ===== E. SCENE 1 → open the orb ===== */
