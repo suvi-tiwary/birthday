@@ -6,9 +6,9 @@ Interactive, mobile-responsive birthday cards hosted on **GitHub Pages**.
 
 | Card | Title | Live Link |
 | :--- | :--- | :--- |
-| **Card 1** | Happy Birthday Lakha // Access Granted | https://suvi-tiwary.github.io/birthday/ |
-| **Card 2** | Happy Birthday, Reema | https://suvi-tiwary.github.io/birthday/2.html |
-| **Card 3** | Om ki Birthday Card | https://suvi-tiwary.github.io/birthday/3.html |
+| **Card 1** | Happy Birthday Lakha // Access Granted | https://suvi-tiwary.github.io/Greetings_cards/ |
+| **Card 2** | Happy Birthday, Reema | https://suvi-tiwary.github.io/Greetings_cards/2.html |
+| **Card 3** | Om ki Birthday Card | https://suvi-tiwary.github.io/Greetings_cards/3.html |
 
 ## 📁 Files
 
