@@ -14,10 +14,10 @@ button:active,a.btn:active{transform:scale(.94)}button:focus-visible,input:focus
 .tag{display:inline-block;font:700 12px/1 'Baloo 2',sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:7px 16px;border-radius:99px;background:rgba(255,197,61,.1);border:1px solid rgba(255,197,61,.45);color:var(--gold);margin-bottom:14px}
 .sub{font:600 16px/1.4 'Cormorant Garamond',serif;letter-spacing:.12em;text-transform:uppercase;color:#ffe69ccc;margin-top:6px}
 .hero{width:100%;max-height:70vh;object-fit:contain;background:#0c0918;border:3px solid rgba(255,197,61,.5);border-radius:16px;transform:rotate(-.8deg);display:block;margin:20px auto;box-shadow:0 24px 60px rgba(0,0,0,.85),0 0 38px rgba(255,197,61,.16)}
-.wall{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 figure{position:relative;background:linear-gradient(160deg,#17122b,#0e0b1a);color:var(--paper);padding:8px 8px 12px;border-radius:12px;border:1px solid rgba(255,197,61,.35);box-shadow:0 16px 36px rgba(0,0,0,.75);transform:rotate(-1deg);opacity:0;translate:0 26px;transition:opacity .5s,translate .5s,transform .22s,border-color .22s;cursor:pointer}
 figure:nth-child(even){transform:rotate(1deg)}figure:after{content:"✦";position:absolute;top:12px;right:14px;font-size:12px;color:#ffc53dcc;text-shadow:0 1px 6px #000;pointer-events:none}figure.see{opacity:1;translate:0 0}figure:hover{transform:rotate(0deg) scale(1.03);border-color:var(--gold);z-index:2}
-figure img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;background:#0e0c18;display:block;border-radius:8px}figcaption{font-size:14px;line-height:1.35;padding-top:8px;font-weight:700;color:#ffe9b3}
+figure img{width:100%;height:auto;object-fit:contain;background:#0e0c18;display:block;border-radius:8px}figcaption{font-size:14px;line-height:1.35;padding-top:8px;font-weight:700;color:#ffe9b3}
 video{width:100%;border:2px solid rgba(255,197,61,.55);border-radius:16px;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.85)}
 .qbox{background:rgba(255,255,255,.04);border:1px solid rgba(255,197,61,.32);border-radius:20px;padding:22px 18px;backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.65)}
 .qmeta{display:flex;justify-content:space-between;align-items:center;font:700 14px 'Baloo 2',sans-serif;color:var(--gold);margin-bottom:10px}
