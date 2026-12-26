@@ -14,4 +14,4 @@ Interactive, mobile-responsive birthday cards hosted on **GitHub Pages**.
 
 - [`index.html`](index.html) — Interactive birthday card for Lakha.
 - [`2.html`](2.html) — Golden birthday experience for Reema with 3D/scrapbook gallery, unfolding letter, automatic wish lanterns, candlelit cake, and shareable invitation card ([`Birthday_Invitation.jpg`](Birthday_Invitation.jpg)).
-- [`3.html`](3.html) — Hinglish bike & Christmas-themed birthday card for Om with hold-to-start engine gate, background music, photo wall & lightbox, party video, interactive quiz, awards, candlelit cake, and shareable invitation card ([`Birthday_Invitation.jpg`](Birthday_Invitation.jpg)).
+- [`3.html`](3.html) — Hinglish bike & Christmas-themed birthday card for Om (`checkdam om`) with hold-to-start sports bike gate, background music, golden scrapbook photo wall & lightbox, party video, interactive quiz, Suvi's heartfelt letter, candlelit cake, and custom invitation card ([`Om_Birthday_Invitation.jpg`](Om_Birthday_Invitation.jpg)).
