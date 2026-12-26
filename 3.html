@@ -1,7 +1,9 @@
 <!doctype html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Om ki Birthday Card</title>
 <meta name="claude:search" content="A birthday card for Om with a bike. Start the engine, see tilted photos and a video, open a letter and chocolates, light the cake and make an invitation poster.">
+<link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script async src="https://www.youtube.com/iframe_api"></script>
 <style>
 :root{--bg:#06060f;--paper:#fbf3e4;--ink:#06060f;--rose:#f2b8c6;--gold:#e8c27a;--serif:'Cormorant Garamond',Georgia,serif;--script:'Pinyon Script',cursive;--sans:'Jost',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--paper);font:300 1rem/1.65 var(--sans);text-align:center;overflow-x:hidden}
@@ -116,7 +118,7 @@ window.OM = {
   ["Kaam ki baat","Ride ho ya life, speed se zyada balance zaroori hai."],
   ["Santa wali baat","Santa ko bol diya hai: Om ko khushiyan, sehat aur ek din dream bike."]
  ],
- letter: ["Happy Birthday mere chhote bhai, hum sabke pyaare checkdam om! 🏍️✨","Tu ghar ka woh engine hai jiske bina sab thoda silent lagta hai.","Khush reh, mast reh, aur apne sapno ko full throttle de. Love you, checkdam om! ❤️"]
+ letter: ["Happy Birthday mere chhote bhai, hum sabke pyaare checkdam om! 🏍️✨","Tum ghar ke woh engine ho jiske bina sab thoda silent lagta hai.","Hamesha aise hi haste raho, chamakte raho, aur har safar mein jeet tumhari ho!","Khush raho, mast raho, aur apne sapno ko full throttle do. Love you, checkdam om! ❤️"]
 };
 </script>
 <script>
@@ -141,7 +143,7 @@ $('letter').innerHTML=D.letter.map(l=>`<p>${l}</p>`).join('')+'<div class="lsig"
 $('env').onclick=()=>{$('env').hidden=true;$('letter').classList.add('on');party()};
 // YouTube song (Baran — u5e4nsM-ql8) audio-only after gate unlocks
 let ytPlayer,ytReady=false,wantSong=false,songOn=false;
-window.onYouTubeIframeAPIReady=()=>{const pv={autoplay:0,controls:0,playsinline:1,rel:0,loop:1,playlist:'u5e4nsM-ql8'};if(location.protocol.startsWith('http'))pv.origin=location.origin;ytPlayer=new YT.Player('ytplayer',{height:'130',width:'200',videoId:'u5e4nsM-ql8',playerVars:pv,events:{onReady:()=>{ytReady=true;if(wantSong)playSong()},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED&&songOn){ytPlayer.seekTo(0,true);ytPlayer.playVideo()}}}})};
+window.onYouTubeIframeAPIReady=()=>{if(ytPlayer)return;const pv={autoplay:0,controls:0,playsinline:1,rel:0,loop:1,playlist:'u5e4nsM-ql8'};if(location.protocol.startsWith('http'))pv.origin=location.origin;ytPlayer=new YT.Player('ytplayer',{height:'130',width:'200',videoId:'u5e4nsM-ql8',playerVars:pv,events:{onReady:()=>{ytReady=true;if(wantSong)playSong()},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED&&songOn){ytPlayer.seekTo(0,true);ytPlayer.playVideo()}}}})};if(window.YT&&YT.Player)window.onYouTubeIframeAPIReady();
 function playSong(){wantSong=true;songOn=true;$('music').style.opacity=1;$('music').classList.add('on');if(ytReady&&ytPlayer&&ytPlayer.playVideo){if(ytPlayer.unMute)ytPlayer.unMute();ytPlayer.setVolume(85);ytPlayer.playVideo()}}
 function stopSong(){wantSong=false;songOn=false;$('music').style.opacity=.5;$('music').classList.remove('on');if(ytReady&&ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo()}
 $('music').style.opacity=.5;$('music').onclick=()=>{songOn?stopSong():playSong()};
@@ -170,4 +172,4 @@ try{
 if(navigator.share){try{await navigator.share({title:'Om Birthday Invitation',text:msg,url:location.href});return}catch(e){if(e&&e.name==='AbortError')return}}
 $('st').textContent='Poster download karke friends ko bhej do! 💌'};
 $('close').onclick=e=>{e.preventDefault();$('view').classList.remove('on')};
-</script><script src="https://www.youtube.com/iframe_api"></script></body></html>
+</script></body></html>
